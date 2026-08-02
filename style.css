@@ -1,0 +1,51 @@
+/* Scanline Screen Effect */
+.crt-overlay {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Screen Flicker */
+@keyframes flicker {
+  0% { opacity: 0.98; }
+  50% { opacity: 1; }
+  52% { opacity: 0.94; }
+  54% { opacity: 0.99; }
+  80% { opacity: 0.97; }
+  100% { opacity: 0.98; }
+}
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040906;
+}
+::-webkit-scrollbar-thumb {
+  background: #00662b;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00ff66;
+}
+
+/* Blinking Cursor */
+.blink {
+  animation: blinker 1s cubic-bezier(0.5, 0, 1, 1) infinite;
+}
+@keyframes blinker {
+  50% { opacity: 0; }
+}

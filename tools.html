@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-emerald-500 font-mono select-none">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGINT-SYS v2.8b | Flag Verification</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"Share Tech Mono"', '"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            crt: {
+              green: '#00ff66',
+              darkgreen: '#003311',
+              amber: '#ffb000',
+              red: '#ff3333',
+              bg: '#080e0a'
+            }
+          },
+          boxShadow: {
+            'glow-green': '0 0 15px rgba(0, 255, 102, 0.35)',
+            'glow-amber': '0 0 15px rgba(255, 176, 0, 0.35)',
+            'glow-red': '0 0 15px rgba(255, 51, 51, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body class="h-full bg-black flex flex-col justify-between overflow-hidden crt-flicker p-2 md:p-4">
+
+  <div class="fixed inset-0 crt-overlay z-50 pointer-events-none"></div>
+
+  <div class="relative flex-1 flex flex-col bg-[#050b07] border-2 border-emerald-600/60 rounded-lg shadow-glow-green overflow-hidden z-10">
+
+    <header class="bg-emerald-950/80 border-b border-emerald-600/50 px-4 py-2.5 flex flex-wrap items-center justify-between text-xs md:text-sm">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-3 h-3 rounded-full bg-emerald-500 animate-pulse shadow-glow-green"></span>
+        <span class="font-bold tracking-widest text-emerald-400">SIGINT-SYS // TELECOM SURVEILLANCE v2.8b</span>
+        <span class="hidden sm:inline bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700/50 text-[10px]">CLASSIFIED / TOP SECRET</span>
+      </div>
+
+      <form onsubmit="handleUrlSubmit(event)" class="flex items-center bg-black/90 border border-emerald-700/80 rounded px-2 py-1 my-1 sm:my-0 w-full sm:w-auto min-w-[320px]">
+        <span class="text-emerald-700 mr-1.5 text-xs"><i class="fa-solid fa-globe"></i> https://sigint.internal/</span>
+        <input type="text" id="url-bar-input" value="tools.php" class="bg-transparent text-emerald-300 font-bold text-xs focus:outline-none w-36 font-mono" placeholder="endpoint.html">
+        <button type="submit" class="ml-auto bg-emerald-900/80 hover:bg-emerald-700 text-emerald-300 text-[10px] px-2 py-0.5 rounded border border-emerald-700 transition-colors">
+          NAVIGATE
+        </button>
+      </form>
+
+      <div class="flex items-center gap-4 text-xs text-emerald-600">
+        <span id="system-clock">1988-10-24 04:12:09 UTC</span>
+        <button id="toggle-crt" onclick="toggleCRT()" class="hover:text-emerald-300 transition-colors" title="Toggle Scanline FX">
+          <i class="fa-solid fa-tv"></i> FX
+        </button>
+      </div>
+    </header>
+
+    <nav class="bg-emerald-950/30 border-b border-emerald-900/60 px-4 py-1.5 flex items-center justify-between text-xs flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-emerald-700 font-bold"><i class="fa-solid fa-shield-halved"></i> RECON MODE:</span>
+        <span class="text-emerald-500 text-[11px]">Direct navigation index restricted. Input target URIs into address bar.</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="nav-tab text-emerald-600 hover:text-emerald-300 text-[11px] flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+        <a href="tools.html" class="nav-tab text-emerald-400 hover:text-emerald-200 font-bold text-[11px] flex items-center gap-1.5">
+          <i class="fa-solid fa-flag"></i> Flag Submit
+        </a>
+      </div>
+    </nav>
+
+    <main class="flex-1 overflow-y-auto p-4 md:p-6 relative">
+
+      <section class="space-y-6">
+        <div class="border border-emerald-800/60 bg-emerald-950/20 p-5 rounded-lg">
+          <h2 class="text-xl font-bold text-emerald-400 flex items-center gap-2">
+            <i class="fa-solid fa-flag text-emerald-400"></i> CTF FLAG VERIFICATION TERMINAL
+          </h2>
+        </div>
+
+        <div class="max-w-xl mx-auto border border-emerald-900/80 bg-black/80 p-6 rounded-lg space-y-4 shadow-glow-green">
+          <div class="text-xs font-bold text-emerald-400 border-b border-emerald-900 pb-2 flex justify-between items-center">
+            <span><i class="fa-solid fa-shield-halved mr-1"></i> SUBMIT CTF FLAG</span>
+            <span class="text-[10px] text-emerald-500 font-mono">CTF{...}</span>
+          </div>
+
+          <form onsubmit="handleFlagSubmit(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs text-emerald-600 mb-1">FLAG SOLUTION STRING</label>
+              <input type="text" id="flag-input" placeholder="CTF{YOUR_FLAG_HERE}" class="w-full bg-slate-950 border border-emerald-800 rounded px-3 py-2 text-xs text-emerald-300 focus:outline-none focus:border-emerald-500 font-mono">
+            </div>
+
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold py-2 rounded text-xs transition-all shadow-glow-green">
+              VERIFY & SUBMIT FLAG
+            </button>
+          </form>
+
+          <div id="flag-feedback-box" class="hidden p-3 border rounded text-xs leading-relaxed"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-emerald-950/80 border-t border-emerald-900/80 px-4 py-2 flex flex-wrap items-center justify-between text-xs text-emerald-600">
+      <div class="flex items-center gap-4">
+        <span>STATUS: <span class="text-emerald-400 font-bold">MONITORING ACTIVE</span></span>
+        <button onclick="toggleInspectorModal()" class="hover:text-emerald-300 transition-colors text-[11px] underline">
+          <i class="fa-solid fa-code"></i> Open HTTP Inspector / Headers
+        </button>
+      </div>
+      <div>
+        <span>SIGINT TELECOM ARCHITECTURE &copy; 1988</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="inspector-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 flex items-center justify-center p-4 hidden">
+    <div class="bg-[#080f0b] border border-emerald-600 rounded-lg max-w-2xl w-full p-5 space-y-4 shadow-glow-green text-xs">
+      <div class="flex justify-between items-center border-b border-emerald-900 pb-2">
+        <span class="font-bold text-emerald-400"><i class="fa-solid fa-code"></i> HTTP RESPONSE INSPECTOR (/user.php)</span>
+        <button onclick="toggleInspectorModal()" class="text-emerald-600 hover:text-emerald-300"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="bg-slate-950 p-3 border border-emerald-900 rounded font-mono text-[11px] space-y-2 text-emerald-400 overflow-x-auto">
+        <div class="text-emerald-600">// HTTP Response Headers for GET /user.php</div>
+        <div>HTTP/1.1 200 OK</div>
+        <div>Date: Fri, 31 Jul 2026 13:00:00 GMT</div>
+        <div>Server: Apache/2.4.41 (Unix) PHP/7.4.3</div>
+        <div>Set-Cookie: PHPSESSID=e8a931c828dfa32b1109; path=/</div>
+        <div>X-Surveillance-Notice: RESTRICTED-WIRETAP-DIRECTORY</div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="toggleInspectorModal()" class="bg-emerald-900 text-emerald-200 px-4 py-1.5 rounded hover:bg-emerald-800">Close Inspector</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

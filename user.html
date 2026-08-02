@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-emerald-500 font-mono select-none">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGINT-SYS v2.8b | Subscriber Directory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"Share Tech Mono"', '"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            crt: {
+              green: '#00ff66',
+              darkgreen: '#003311',
+              amber: '#ffb000',
+              red: '#ff3333',
+              bg: '#080e0a'
+            }
+          },
+          boxShadow: {
+            'glow-green': '0 0 15px rgba(0, 255, 102, 0.35)',
+            'glow-amber': '0 0 15px rgba(255, 176, 0, 0.35)',
+            'glow-red': '0 0 15px rgba(255, 51, 51, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body class="h-full bg-black flex flex-col justify-between overflow-hidden crt-flicker p-2 md:p-4">
+
+  <div class="fixed inset-0 crt-overlay z-50 pointer-events-none"></div>
+
+  <div class="relative flex-1 flex flex-col bg-[#050b07] border-2 border-emerald-600/60 rounded-lg shadow-glow-green overflow-hidden z-10">
+
+    <header class="bg-emerald-950/80 border-b border-emerald-600/50 px-4 py-2.5 flex flex-wrap items-center justify-between text-xs md:text-sm">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-3 h-3 rounded-full bg-emerald-500 animate-pulse shadow-glow-green"></span>
+        <span class="font-bold tracking-widest text-emerald-400">SIGINT-SYS // TELECOM SURVEILLANCE v2.8b</span>
+        <span class="hidden sm:inline bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700/50 text-[10px]">CLASSIFIED / TOP SECRET</span>
+      </div>
+
+      <form onsubmit="handleUrlSubmit(event)" class="flex items-center bg-black/90 border border-emerald-700/80 rounded px-2 py-1 my-1 sm:my-0 w-full sm:w-auto min-w-[320px]">
+        <span class="text-emerald-700 mr-1.5 text-xs"><i class="fa-solid fa-globe"></i> https://sigint.internal/</span>
+        <input type="text" id="url-bar-input" value="user.php" class="bg-transparent text-emerald-300 font-bold text-xs focus:outline-none w-36 font-mono" placeholder="endpoint.html">
+        <button type="submit" class="ml-auto bg-emerald-900/80 hover:bg-emerald-700 text-emerald-300 text-[10px] px-2 py-0.5 rounded border border-emerald-700 transition-colors">
+          NAVIGATE
+        </button>
+      </form>
+
+      <div class="flex items-center gap-4 text-xs text-emerald-600">
+        <span id="system-clock">1988-10-24 04:12:09 UTC</span>
+        <button id="toggle-crt" onclick="toggleCRT()" class="hover:text-emerald-300 transition-colors" title="Toggle Scanline FX">
+          <i class="fa-solid fa-tv"></i> FX
+        </button>
+      </div>
+    </header>
+
+    <nav class="bg-emerald-950/30 border-b border-emerald-900/60 px-4 py-1.5 flex items-center justify-between text-xs flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-emerald-700 font-bold"><i class="fa-solid fa-shield-halved"></i> RECON MODE:</span>
+        <span class="text-emerald-500 text-[11px]">Direct navigation index restricted. Input target URIs into address bar.</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="nav-tab text-emerald-600 hover:text-emerald-300 text-[11px] flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+        <a href="tools.html" class="nav-tab text-emerald-600 hover:text-emerald-300 text-[11px] flex items-center gap-1.5">
+          <i class="fa-solid fa-flag"></i> Flag Submit
+        </a>
+      </div>
+    </nav>
+
+    <main class="flex-1 overflow-y-auto p-4 md:p-6 relative">
+
+      <section class="space-y-6">
+        <div class="border border-emerald-800/60 bg-emerald-950/20 p-5 rounded-lg flex justify-between items-center flex-wrap gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-emerald-400 flex items-center gap-2">
+              <i class="fa-solid fa-address-book text-emerald-400"></i> SUBSCRIBER DIRECTORY & USER ROSTER (/user.php)
+            </h2>
+            <p class="text-xs text-emerald-600">
+              Registered telecom subscribers, operator aliases, line identifiers, and wiretap intercept status.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="bg-emerald-900/60 border border-emerald-700 text-emerald-300 text-xs px-3 py-1 rounded font-mono">
+              USERS: 7 REGISTERED
+            </span>
+          </div>
+        </div>
+
+        <div class="bg-black/80 border border-emerald-900 p-3 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2 flex-1 min-w-[240px]">
+            <i class="fa-solid fa-magnifying-glass text-emerald-600"></i>
+            <input type="text" id="user-search-input" onkeyup="filterUserList()" placeholder="Filter users by name, codename, or ID..." class="w-full bg-slate-950 border border-emerald-800/80 rounded px-3 py-1.5 text-xs text-emerald-300 focus:outline-none focus:border-emerald-500 font-mono">
+          </div>
+          <div class="text-[11px] text-emerald-600 font-mono">
+            <span>FILTER: </span>
+            <button onclick="filterUserStatus('ALL')" class="hover:text-emerald-300 underline px-1">ALL</button> |
+            <button onclick="filterUserStatus('FLAGGED')" class="hover:text-amber-400 text-amber-500 underline px-1">FLAGGED</button> |
+            <button onclick="filterUserStatus('CLEARED')" class="hover:text-emerald-400 text-emerald-500 underline px-1">CLEARED</button>
+          </div>
+        </div>
+
+        <div class="border border-emerald-900/80 bg-black/80 rounded-lg overflow-x-auto shadow-glow-green">
+          <table class="w-full text-left text-xs font-mono min-w-[650px]" id="user-directory-table">
+            <thead class="bg-emerald-950/80 border-b border-emerald-800 text-emerald-400">
+              <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">FULL NAME</th>
+                <th class="p-3">CODENAME / ALIAS</th>
+                <th class="p-3">TERMINAL LINE</th>
+                <th class="p-3">SECTOR</th>
+                <th class="p-3">STATUS</th>
+                <th class="p-3">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-emerald-950 text-emerald-300" id="user-table-body">
+              <tr class="user-row hover:bg-emerald-950/30" data-status="CLEARED">
+                <td class="p-3 text-emerald-500">#401</td>
+                <td class="p-3 font-bold text-white">John "Alpha" Miller</td>
+                <td class="p-3 text-emerald-400">Operative_Alpha (user1)</td>
+                <td class="p-3 font-mono text-emerald-600">+1 (555) 019-4010</td>
+                <td class="p-3">Sector-7 (Comms)</td>
+                <td class="p-3"><span class="bg-emerald-950 text-emerald-400 border border-emerald-700 text-[10px] px-2 py-0.5 rounded">CLEARED</span></td>
+                <td class="p-3 text-emerald-600">Active Line</td>
+              </tr>
+              <tr class="user-row hover:bg-emerald-950/30" data-status="INACTIVE">
+                <td class="p-3 text-emerald-500">#402</td>
+                <td class="p-3 font-bold text-white">Sarah Vance</td>
+                <td class="p-3 text-emerald-400">Analyst_Delta</td>
+                <td class="p-3 font-mono text-emerald-600">+1 (555) 019-4022</td>
+                <td class="p-3">HQ Ops Intelligence</td>
+                <td class="p-3"><span class="bg-slate-900 text-slate-400 border border-slate-700 text-[10px] px-2 py-0.5 rounded">INACTIVE</span></td>
+                <td class="p-3 text-emerald-700">Archived</td>
+              </tr>
+              <tr class="user-row bg-amber-950/20 border-l-4 border-l-amber-500 hover:bg-amber-950/30" data-status="FLAGGED">
+                <td class="p-3 font-bold text-amber-400">#403</td>
+                <td class="p-3 font-bold text-amber-200">Victor "Vector" Kross</td>
+                <td class="p-3 font-bold text-amber-300">Operative_Vector</td>
+                <td class="p-3 font-mono text-amber-500">+1 (555) 019-8820</td>
+                <td class="p-3 text-amber-400">Restricted Wiretap</td>
+                <td class="p-3"><span class="bg-amber-900/80 text-amber-300 text-[10px] px-2 py-0.5 rounded border border-amber-600 font-bold">FLAGGED</span></td>
+                <td class="p-3"></td>
+              </tr>
+              <tr class="user-row hover:bg-emerald-950/30" data-status="CLEARED">
+                <td class="p-3 text-emerald-500">#404</td>
+                <td class="p-3 font-bold text-white">Dr. Elena Rostova</td>
+                <td class="p-3 text-emerald-400">Crypto_Echo</td>
+                <td class="p-3 font-mono text-emerald-600">+1 (555) 019-4044</td>
+                <td class="p-3">SIGINT Cryptanalysis</td>
+                <td class="p-3"><span class="bg-emerald-950 text-emerald-400 border border-emerald-700 text-[10px] px-2 py-0.5 rounded">CLEARED</span></td>
+                <td class="p-3 text-emerald-600">Encrypted Line</td>
+              </tr>
+              <tr class="user-row hover:bg-emerald-950/30" data-status="CLEARED">
+                <td class="p-3 text-emerald-500">#405</td>
+                <td class="p-3 font-bold text-white">Marcus Vance</td>
+                <td class="p-3 text-emerald-400">Tech_Beta</td>
+                <td class="p-3 font-mono text-emerald-600">+1 (555) 019-4055</td>
+                <td class="p-3">Telecom Switching Node</td>
+                <td class="p-3"><span class="bg-emerald-950 text-emerald-400 border border-emerald-700 text-[10px] px-2 py-0.5 rounded">CLEARED</span></td>
+                <td class="p-3 text-emerald-600">Active Relay</td>
+              </tr>
+              <tr class="user-row hover:bg-emerald-950/30" data-status="CLEARED">
+                <td class="p-3 text-emerald-500">#406</td>
+                <td class="p-3 font-bold text-white">Arthur Pendelton</td>
+                <td class="p-3 text-emerald-400">Dispatcher_Gamma</td>
+                <td class="p-3 font-mono text-emerald-600">+1 (555) 019-4066</td>
+                <td class="p-3">Tactical Operations</td>
+                <td class="p-3"><span class="bg-emerald-950 text-emerald-400 border border-emerald-700 text-[10px] px-2 py-0.5 rounded">CLEARED</span></td>
+                <td class="p-3 text-emerald-600">Active Duty</td>
+              </tr>
+              <tr class="user-row hover:bg-emerald-950/30" data-status="MONITORED">
+                <td class="p-3 text-emerald-500">#407</td>
+                <td class="p-3 font-bold text-white">Nikolai Volkov</td>
+                <td class="p-3 text-emerald-400">External_Node_77</td>
+                <td class="p-3 font-mono text-emerald-600">+44 20 7946 0991</td>
+                <td class="p-3">International Gateway</td>
+                <td class="p-3"><span class="bg-amber-950/60 text-amber-400 border border-amber-800 text-[10px] px-2 py-0.5 rounded">MONITORED</span></td>
+                <td class="p-3 text-emerald-600">Passive Tap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-emerald-950/80 border-t border-emerald-900/80 px-4 py-2 flex flex-wrap items-center justify-between text-xs text-emerald-600">
+      <div class="flex items-center gap-4">
+        <span>STATUS: <span class="text-emerald-400 font-bold">MONITORING ACTIVE</span></span>
+        <button onclick="toggleInspectorModal()" class="hover:text-emerald-300 transition-colors text-[11px] underline">
+          <i class="fa-solid fa-code"></i> Open HTTP Inspector / Headers
+        </button>
+      </div>
+      <div>
+        <span>SIGINT TELECOM ARCHITECTURE &copy; 1988</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="inspector-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 flex items-center justify-center p-4 hidden">
+    <div class="bg-[#080f0b] border border-emerald-600 rounded-lg max-w-2xl w-full p-5 space-y-4 shadow-glow-green text-xs">
+      <div class="flex justify-between items-center border-b border-emerald-900 pb-2">
+        <span class="font-bold text-emerald-400"><i class="fa-solid fa-code"></i> HTTP RESPONSE INSPECTOR (/user.php)</span>
+        <button onclick="toggleInspectorModal()" class="text-emerald-600 hover:text-emerald-300"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="bg-slate-950 p-3 border border-emerald-900 rounded font-mono text-[11px] space-y-2 text-emerald-400 overflow-x-auto">
+        <div class="text-emerald-600">// HTTP Response Headers for GET /user.php</div>
+        <div>HTTP/1.1 200 OK</div>
+        <div>Date: Fri, 31 Jul 2026 13:00:00 GMT</div>
+        <div>Server: Apache/2.4.41 (Unix) PHP/7.4.3</div>
+        <div>Set-Cookie: PHPSESSID=e8a931c828dfa32b1109; path=/</div>
+        <div>X-Surveillance-Notice: RESTRICTED-WIRETAP-DIRECTORY</div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="toggleInspectorModal()" class="bg-emerald-900 text-emerald-200 px-4 py-1.5 rounded hover:bg-emerald-800">Close Inspector</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
